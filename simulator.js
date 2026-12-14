@@ -232,6 +232,50 @@ function getSelections() {
   };
 }
 
+let radarChart = null;
+
+function renderRadarChart(scores) {
+  const ctx = document.getElementById("radarChart").getContext("2d");
+  if (radarChart) radarChart.destroy();
+
+  radarChart = new Chart(ctx, {
+    type: "radar",
+    data: {
+      labels: [
+        "Safety (S)",
+        "Privacy (P)",
+        "Governance (G)",
+        "Cybersecurity (C)",
+        "Sustainability (U)",
+        "Equity (E)",
+        "Public Trust (T)"
+      ],
+      datasets: [{
+        label: "Active Policy Profile",
+        data: [scores.S, scores.P, scores.G, scores.C, scores.U, scores.E, scores.T],
+        backgroundColor: "rgba(56, 189, 248, 0.22)",
+        borderColor: "#38bdf8",
+        pointBackgroundColor: "#38bdf8",
+        borderWidth: 2
+      }]
+    },
+    options: {
+      layout: { padding: 14 },
+      scales: {
+        r: {
+          min: 0,
+          max: 100,
+          ticks: { stepSize: 25, color: "#94a3b8", backdropColor: "transparent" },
+          grid: { color: "#26334d" },
+          angleLines: { color: "#26334d" },
+          pointLabels: { color: "#f8fafc", font: { size: 11, weight: "600" } }
+        }
+      },
+      plugins: { legend: { display: false } }
+    }
+  });
+}
+
 function renderAll() {
   const x = getSelections();
   const { scores, z, log, groupDetails } = simulate(x);
