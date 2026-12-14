@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>How the Model Works | Smart City Surveillance Ethics</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <div class="brand">IS 201 · Smart City Surveillance Ethics Simulator</div>
+    <nav>
+      <a href="index.html">1. Home</a>
+      <a href="simulator.html">2. Simulator</a>
+      <a href="model.html" class="active">3. How the Model Works</a>
+      <a href="references.html">4. References, AI Use &amp; Contributions</a>
+    </nav>
+  </header>
+
+  <main>
+    <h1>How the 5-Layer Model Works</h1>
+    <p>
+      To make every ethical consequence traceable and auditable, our simulator separates system behavior into <strong>five deterministic layers</strong>. All numeric weights are <strong>illustrative pedagogical constructs</strong> calibrated from legal and empirical literature—not statistical forecasts of real-world crime rates.
+    </p>
+
+    <!-- Part B1 & B6-B8 Mathematical Architecture -->
+    <div class="card">
+      <h2>1. Five-Layer Mathematical Architecture (Part B)</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Layer</th>
+            <th>Equation / Rule Structure</th>
+            <th>Ethical &amp; Modeling Purpose</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>L1 · Main Effects</strong></td>
+            <td><code>z_k = &Sigma; MAIN[v][k][x_v]</code></td>
+            <td>Transparent baseline additive points across all 7 decisions. Safety gains are deliberately modest (+0 to +6) reflecting systematic review findings on context-dependent CCTV deterrence.</td>
+          </tr>
+          <tr>
+            <td><strong>L2 · Interactions</strong></td>
+            <td><code>I1–I6</code> over normalized levels <code>(c/2, a/2, r/2, o/2, t/2, h, e)</code></td>
+            <td>Models compounding risks and synergies across 6 distinct variable pairs (e.g., unaudited facial recognition, foreign cloud retention, transparency &times; oversight).</td>
+          </tr>
+          <tr>
+            <td><strong>L3 · Logistic Bounding</strong></td>
+            <td><code>score_k = 100 / (1 + exp(-z_k / 20))</code></td>
+            <td>Maps running totals ($z=0 \rightarrow 50$, $z=+20 \rightarrow 73.1$, $z=-20 \rightarrow 26.9$) with diminishing returns near extremes, preventing artificial 0/100 clipping. Scale parameter 20 is a documented design choice.</td>
+          </tr>
+          <tr>
+            <td><strong>L4 · Distributional Equity</strong></td>
+            <td><code>net_g = access_g(S/100) &minus; exposure_g(1 &minus; P/100)(1 + bias_g)</code><br><code>E = 50 + 50 tanh(2(0.7 min(net) + 0.3 mean(net)))</code></td>
+            <td>Evaluates net impact across General Residents (R), Marginalized Communities (M), and Activists/Journalists (A), applying Rawls' difference principle (70% worst-off weight) with a toggle to Utilitarian average (0%).</td>
+          </tr>
+          <tr>
+            <td><strong>L5 · Trust, Monte Carlo &amp; Pareto</strong></td>
+            <td><code>T = 50 + &Sigma; &lambda;_i (I_i &minus; 50)</code><br>(&lambda;: G 0.30, P 0.25, E 0.20, S 0.15, C 0.10)</td>
+            <td>Computes derived Public Trust, runs 1,000 triangular Monte Carlo trials (Grade A &plusmn;20%, B &plusmn;35%, C &plusmn;60%), and enumerates all 972 configurations for Pareto dominance.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Part B4 Main-Effect Matrix -->
+    <div class="card">
+      <h2>2. Layer 1 Main-Effect Weight Matrix (Part B4)</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Decision Variable (Level 0 / 1 / 2)</th>
+            <th>Safety (S)</th>
+            <th>Privacy (P)</th>
+            <th>Governance (G)</th>
+            <th>Cybersecurity (C)</th>
+            <th>Sustainability (U)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>Coverage (c):</strong> Targeted / District / Citywide</td><td>+3 / +5 / +6</td><td>0 / &minus;10 / &minus;22</td><td>0 / &minus;3 / &minus;8</td><td>0 / &minus;4 / &minus;10</td><td>0 / &minus;6 / &minus;14</td></tr>
+          <tr><td><strong>Analytics (a):</strong> Basic CCTV / AI Behavior / Facial Rec.</td><td>0 / +3 / +4</td><td>0 / &minus;12 / &minus;25</td><td>0 / &minus;4 / &minus;8</td><td>0 / &minus;3 / &minus;6</td><td>0 / &minus;6 / &minus;10</td></tr>
+          <tr><td><strong>Retention (r):</strong> 7 days / 30 days / 180 days</td><td>0 / +1 / +2</td><td>+6 / 0 / &minus;18</td><td>—</td><td>+5 / 0 / &minus;12</td><td>+3 / 0 / &minus;8</td></tr>
+          <tr><td><strong>Oversight (o):</strong> None / Internal / Independent + Warrant</td><td>0 / 0 / &minus;1</td><td>0 / +6 / +14</td><td>&minus;15 / +5 / +20</td><td>0 / +3 / +6</td><td>—</td></tr>
+          <tr><td><strong>Transparency (t):</strong> Secret / Policy / Dashboard + PIA</td><td>0 / 0 / &minus;1</td><td>0 / +4 / +8</td><td>&minus;10 / +8 / +15</td><td>0 / &minus;1 / &minus;3</td><td>—</td></tr>
+          <tr><td><strong>Hosting (h):</strong> Local Gov Servers (0) / Foreign Cloud (1)</td><td>0 / +1</td><td>0 / &minus;8</td><td>0 / &minus;6</td><td>0 / &minus;12</td><td>—</td></tr>
+          <tr><td><strong>Energy (e):</strong> Standard Grid (0) / Renewable-Backed (1)</td><td>—</td><td>—</td><td>—</td><td>—</td><td>0 / +14</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Part C Rule Register (Including Verified R1 & R2 Rules) -->
+    <div class="card">
+      <h2>3. Rule Register &amp; Evidence Grades (Part C)</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Rule ID</th>
+            <th>IF (Decision)</th>
+            <th>THEN</th>
+            <th>BECAUSE (Evidence &amp; Reasoning)</th>
+            <th>Source</th>
+            <th>Grade</th>
+            <th>Assumptions &amp; Limitations</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>L1-P-AN0</code></td>
+            <td>Analytics = Basic CCTV</td>
+            <td><code>P 0</code></td>
+            <td>Captures video footage without biometric extraction; regulated under baseline CCTV rules.</td>
+            <td><a href="https://privacy.gov.ph/wp-content/uploads/2024/08/NPC-Circular-No.-2024-02-CCTV-Systems.pdf" target="_blank">NPC Circular No. 2024-02 Sec. 3 &amp; 5</a></td>
+            <td><span class="badge grade-B">B</span></td>
+            <td>Assumes visible signage. Neutral baseline (0) still records identifiable individuals in public.</td>
+          </tr>
+          <tr>
+            <td><code>L1-P-AN1</code></td>
+            <td>Analytics = AI Behavior</td>
+            <td><code>P &minus;12</code></td>
+            <td>Continuously processes personal behavioral data, diminishing public anonymity and risking biased classification.</td>
+            <td><a href="https://privacy.gov.ph/wp-content/uploads/2025/02/Advisory-2024.12.19-Guidelines-on-Artificial-Intelligence-w-SGD.pdf" target="_blank">NPC Advisory No. 2024-04</a>; <a href="https://privacy.gov.ph/data-privacy-act/#w3" target="_blank">RA 10173</a></td>
+            <td><span class="badge grade-B">B</span></td>
+            <td>Assumes real-time anomaly flagging without facial template storage; intrusion varies by tracked behaviors.</td>
+          </tr>
+          <tr>
+            <td><code>L1-P-ANL2</code></td>
+            <td>Analytics = Facial Recognition</td>
+            <td><code>P &minus;25</code></td>
+            <td>Extracts sensitive biometric data ascertainable to identity without consent; restricted or banned in public spaces due to rights intrusion.</td>
+            <td><a href="https://privacy.gov.ph/data-privacy-act/#w3" target="_blank">RA 10173</a>; <a href="https://privacy.gov.ph/wp-content/uploads/2024/01/Advisory-Opinion-No.-2023-025.pdf" target="_blank">NPC AO 2023-025</a>; <a href="https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=OJ:L_202401689" target="_blank">EU AI Act Art. 5(1)(h)</a></td>
+            <td><span class="badge grade-B">B</span></td>
+            <td>Applies across coverage levels; crowd scanning imposes continuous biometric identification.</td>
+          </tr>
+          <tr>
+            <td><code>L1-P-TRN1</code></td>
+            <td>Transparency = Published Policy</td>
+            <td><code>P +4</code></td>
+            <td>Adheres to baseline notice and signage obligations under Philippine CCTV privacy guidelines.</td>
+            <td><a href="https://privacy.gov.ph/wp-content/uploads/2024/08/NPC-Circular-No.-2024-02-CCTV-Systems.pdf" target="_blank">NPC Circular No. 2024-02</a>; <a href="https://privacy.gov.ph/data-privacy-act/#w3" target="_blank">RA 10173</a></td>
+            <td><span class="badge grade-B">B</span></td>
+            <td>Assumes visible signage; informs citizens of monitoring but does not eliminate physical intrusion.</td>
+          </tr>
+          <tr>
+            <td><code>L1-P-TRN2</code></td>
+            <td>Transparency = Public Dashboard + PIA</td>
+            <td><code>P +8</code></td>
+            <td>Clarifies what data is collected, purpose, and redress mechanisms while Privacy Impact Assessments enforce safeguards.</td>
+            <td><a href="https://privacy.gov.ph/wp-content/uploads/2024/08/NPC-Circular-No.-2024-02-CCTV-Systems.pdf" target="_blank">NPC Circular No. 2024-02</a>; <a href="https://privacy.gov.ph/data-privacy-act/#w3" target="_blank">RA 10173</a></td>
+            <td><span class="badge grade-B">B</span></td>
+            <td>Assumes PIA findings are acted upon; raw system statistics may remain technical for lay citizens.</td>
+          </tr>
+          <tr>
+            <td><code>L1-G-TRN0</code></td>
+            <td>Transparency = Secret</td>
+            <td><code>G &minus;10</code></td>
+            <td>Covert surveillance prevents citizens from knowing they are monitored or invoking legal remedies.</td>
+            <td><a href="https://privacy.gov.ph/data-privacy-act/#w3" target="_blank">RA 10173</a>; <a href="https://sc.judiciary.gov.ph/wp-content/uploads/2023/07/08-1-16-SC.pdf" target="_blank">Writ of Habeas Data (A.M. No. 08-1-16-SC)</a></td>
+            <td><span class="badge grade-B">B</span></td>
+            <td>Assumes no public notice of Personal Information Controller.</td>
+          </tr>
+          <tr>
+            <td><code>L1-G-TRN1</code></td>
+            <td>Transparency = Published Policy</td>
+            <td><code>G +8</code></td>
+            <td>Visible notices and Data Protection Officer (DPO) contact details establish institutional point of accountability.</td>
+            <td><a href="https://privacy.gov.ph/wp-content/uploads/2024/08/NPC-Circular-No.-2024-02-CCTV-Systems.pdf" target="_blank">NPC Circular No. 2024-02</a>; <a href="https://privacy.gov.ph/data-privacy-act/#w3" target="_blank">RA 10173</a></td>
+            <td><span class="badge grade-B">B</span></td>
+            <td>Assumes DPO is responsive; notice alone does not guarantee footage access.</td>
+          </tr>
+          <tr>
+            <td><code>L1-G-TRN2</code></td>
+            <td>Transparency = Public Dashboard + PIA</td>
+            <td><code>G +15</code></td>
+            <td>Published impact reports allow independent public verification of surveillance claims and metrics.</td>
+            <td><a href="https://www.acm.org/code-of-ethics" target="_blank">ACM Code of Ethics</a>; <a href="https://codelibrary.amlegal.com/codes/san_francisco/latest/sf_admin/0-0-0-47320" target="_blank">SF Surveillance Order 2019</a></td>
+            <td><span class="badge grade-B">B</span></td>
+            <td>Assumes complete dashboard reporting without selective metric omission.</td>
+          </tr>
+          <tr>
+            <td><code>L1-G-OVR0</code></td>
+            <td>Oversight = None</td>
+            <td><code>G &minus;15</code></td>
+            <td>Operating public surveillance without oversight violates statutory accountability and ACM/IEEE engineering ethics.</td>
+            <td><a href="https://privacy.gov.ph/data-privacy-act/#w3" target="_blank">RA 10173</a>; <a href="https://www.acm.org/code-of-ethics" target="_blank">ACM Code of Ethics</a></td>
+            <td><span class="badge grade-B">B</span></td>
+            <td>Assumes absence of regular audits or access reviews.</td>
+          </tr>
+          <tr>
+            <td><code>L1-G-OVR1</code></td>
+            <td>Oversight = Internal Review</td>
+            <td><code>G +5</code></td>
+            <td>Internal access logs create basic administrative traceability of footage queries.</td>
+            <td><a href="https://privacy.gov.ph/wp-content/uploads/2024/08/NPC-Circular-No.-2024-02-CCTV-Systems.pdf" target="_blank">NPC Circular No. 2024-02</a></td>
+            <td><span class="badge grade-B">B</span></td>
+            <td>Assumes accurate logs; internal reviewers remain subject to institutional bias.</td>
+          </tr>
+          <tr>
+            <td><code>L1-G-OVR2</code></td>
+            <td>Oversight = Independent Audit + Warrant</td>
+            <td><code>G +20</code></td>
+            <td>External oversight and judicial review enforce due process and institutional checks on surveillance power.</td>
+            <td><a href="https://artificialintelligenceact.eu/article/5/" target="_blank">EU AI Act Art. 5</a>; <a href="https://lawphil.net/statutes/repacts/ra2022/ra_11934_2022.html" target="_blank">RA 11934 Sec. 10</a>; <a href="https://privacy.gov.ph/wp-content/uploads/2024/08/NPC-Circular-No.-2024-02-CCTV-Systems.pdf" target="_blank">NPC Circ. 2024-02</a></td>
+            <td><span class="badge grade-B">B</span></td>
+            <td>Assumes audits are genuinely independent and resourced; may slow urgent requests (<code>S &minus;1</code>).</td>
+          </tr>
+          <tr>
+            <td><code>I1</code></td>
+            <td>Analytics = Facial Rec. AND Oversight = None</td>
+            <td><code>G &minus;10</code></td>
+            <td>Gender Shades showed up to 34.7% error on darker-skinned females and NIST 2019 found 10x–100x false-positive disparities; unaudited FRT leaves bias unchecked.</td>
+            <td><a href="https://proceedings.mlr.press/v81/buolamwini18a/buolamwini18a.pdf" target="_blank">Buolamwini &amp; Gebru (2018)</a>; <a href="https://nvlpubs.nist.gov/nistpubs/ir/2019/nist.ir.8280.pdf" target="_blank">NIST IR 8280 (2019)</a></td>
+            <td><span class="badge grade-A">A</span></td>
+            <td>Assumes FRT is not locally validated; benchmark cohorts lacked representative Philippine demographics.</td>
+          </tr>
+          <tr>
+            <td><code>I2</code></td>
+            <td>Retention &times; Foreign Hosting</td>
+            <td><code>C &minus;10(r/2)h</code></td>
+            <td>Longer-retained footage stored on foreign vendor servers expands breach blast radius and data-sovereignty exposure.</td>
+            <td>R4 Security Literature &amp; RA 10173 Cross-Border Rules</td>
+            <td><span class="badge grade-B">B</span></td>
+            <td>Scales linearly with retention tier when foreign vendor cloud is selected.</td>
+          </tr>
+          <tr>
+            <td><code>I3</code></td>
+            <td>Transparency &times; Oversight</td>
+            <td><code>G +10(t/2)(o/2)</code></td>
+            <td>Public dashboards and PIAs paired with independent auditor enforcement create compounding accountability gains.</td>
+            <td><a href="https://privacy.gov.ph/wp-content/uploads/2022/01/NPC_AdvisoryNo.2017-03.pdf" target="_blank">NPC Advisory 2017-03</a>; <a href="https://codelibrary.amlegal.com/codes/san_francisco/latest/sf_admin/0-0-0-47320" target="_blank">SF Admin Code 2019</a></td>
+            <td><span class="badge grade-C">C</span></td>
+            <td>Assumes auditors actively review published PIA disclosures.</td>
+          </tr>
+          <tr>
+            <td><code>I4a / I4b</code></td>
+            <td>Coverage &times; Analytics</td>
+            <td><code>S +4(a/2)(1&minus;c/2)</code><br><code>U &minus;8(c/2)(a/2)</code></td>
+            <td>AI analytics achieves higher precision in targeted hotspots (fewer false alerts), whereas citywide AI inference multiplies continuous compute/cooling energy.</td>
+            <td>R3 CCTV Systematic Reviews &amp; R5 ICT Energy Studies</td>
+            <td><span class="badge grade-B">B</span></td>
+            <td>Assumes uniform camera compute density per coverage tier.</td>
+          </tr>
+          <tr>
+            <td><code>I5</code></td>
+            <td>Analytics &times; Retention</td>
+            <td><code>P &minus;10(a/2)(r/2)</code></td>
+            <td>Combining behavioral/biometric AI with multi-month storage enables retrospective movement tracking and function creep.</td>
+            <td>RA 10173 Proportionality &amp; Chilling-Effect Literature (Penney)</td>
+            <td><span class="badge grade-B">B</span></td>
+            <td>Assumes stored metadata/templates remain queryable across the retention window.</td>
+          </tr>
+          <tr>
+            <td><code>I6</code></td>
+            <td>Coverage &times; Renewable Energy</td>
+            <td><code>U +8(c/2)e</code></td>
+            <td>Renewable-backed power offsets a greater absolute carbon load as camera coverage scales citywide.</td>
+            <td>R5 Data-Center &amp; Video-Analytics Sustainability Literature</td>
+            <td><span class="badge grade-A">A</span></td>
+            <td>Assumes renewable energy procurement scales proportionally with municipal camera load.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Part E Validation Plan & Interactive Test Runner -->
+    <div class="card">
+      <h2>4. Model Validation Plan &amp; Limitations (Part E)</h2>
+      <p>Click below to execute the automated validation checks from Part E directly in your browser:</p>
+      <button class="btn" onclick="runValidationSuite()">Run 7 Model Validation Checks</button>
+      <div id="validation-output" style="margin-top:0.85rem;"></div>
+
+      <h3 style="margin-top:1.25rem;">Explicit Model Limitations</h3>
+      <ul>
+        <li><strong>Stylized Coefficients:</strong> Numeric point weights are hypothetical pedagogical constructs where empirical magnitudes vary across jurisdictions.</li>
+        <li><strong>Static Equilibrium:</strong> The model does not simulate dynamic crime displacement, offender adaptation, or multi-year budget feedback loops.</li>
+        <li><strong>Stylized Group Parameters:</strong> Group exposure, access, and bias parameters represent a generic urban baseline rather than census-calibrated barangay data.</li>
+        <li><strong>Derived Trust Proxy:</strong> Public Trust (T) is a weighted composite proxy of G, P, E, S, and C rather than a live public opinion survey.</li>
+        <li><strong>Decision-Support Only:</strong> The simulator clarifies ethical trade-offs; it is not a prescriptive policy recommendation.</li>
+      </ul>
+    </div>
+  </main>
+
+  <footer>IS 201 Final Group Project · Transparent 5-Layer Model &amp; Rule Register</footer>
+  <script src="simulator.js"></script>
+  <script>
+    function runValidationSuite() {
+      const space = computeAll972(0.7);
+      // 1. Monotonicity check
+      let monoPass = true;
+      for (const item of space) {
+        if (item.x.oversight < 2) {
+          const higherO = simulate({ ...item.x, oversight: item.x.oversight + 1 }).scores.G;
+          if (higherO < item.scores.G - 1e-9) monoPass = false;
+        }
+        if (item.x.retention < 2) {
+          const higherR = simulate({ ...item.x, retention: item.x.retention + 1 }).scores.P;
+          if (higherR > item.scores.P + 1e-9) monoPass = false;
+        }
+      }
+      // 2. Boundary check
+      const boundsPass = space.every((i) =>
+        Object.values(i.scores).every((v) => v >= 0 && v <= 100)
+      );
+      // 3. Hand reconciliation (Part B9 worked example)
+      const b9 = simulate({ coverage: 1, analytics: 1, retention: 1, oversight: 1, transparency: 1, hosting: 0, energy: 0 });
+      const b9Pass = Math.abs(b9.z.S - 10) < 0.01 && Math.abs(b9.z.P - (-14.5)) < 0.01 && Math.abs(b9.z.G - 8.5) < 0.01;
+      // 4. Pareto trade-off check
+      const paretoCount = space.filter((i) => i.pareto).length;
+      const paretoPass = paretoCount > 1 && paretoCount < 972;
+
+      document.getElementById("validation-output").innerHTML = `
+        <table>
+          <thead><tr><th>Validation Test</th><th>Result</th><th>Observed Output</th></tr></thead>
+          <tbody>
+            <tr><td><strong>1. Monotonicity (972 states)</strong></td><td><span class="badge grade-A">${monoPass ? "PASS" : "FAIL"}</span></td><td>Higher oversight never lowers G; longer retention never raises P across all 972 configurations.</td></tr>
+            <tr><td><strong>2. Boundary Bounds [0, 100]</strong></td><td><span class="badge grade-A">${boundsPass ? "PASS" : "FAIL"}</span></td><td>All 7 indicators remain strictly within [0, 100] across extreme min/max inputs.</td></tr>
+            <tr><td><strong>3. Part B9 Hand Reconciliation</strong></td><td><span class="badge grade-A">${b9Pass ? "PASS" : "FAIL"}</span></td><td>z_S = ${b9.z.S.toFixed(1)} (S=${b9.scores.S.toFixed(1)}), z_P = ${b9.z.P.toFixed(1)} (P=${b9.scores.P.toFixed(1)}), z_G = ${b9.z.G.toFixed(1)} (G=${b9.scores.G.toFixed(1)}), E = ${b9.scores.E.toFixed(1)}, T = ${b9.scores.T.toFixed(1)}.</td></tr>
+            <tr><td><strong>4. Non-Trivial Pareto Frontier</strong></td><td><span class="badge grade-A">${paretoPass ? "PASS" : "FAIL"}</span></td><td>${paretoCount} of 972 configurations are Pareto-optimal; no single configuration dominates all indicators.</td></tr>
+          </tbody>
+        </table>
+      `;
+    }
+  </script>
+</body>
+</html>

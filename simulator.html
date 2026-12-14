@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Simulator | Smart City Surveillance Ethics</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <header>
+    <div class="brand">IS 201 · Smart City Surveillance Ethics Simulator</div>
+    <nav>
+      <a href="index.html">1. Home</a>
+      <a href="simulator.html" class="active">2. Simulator</a>
+      <a href="model.html">3. How the Model Works</a>
+      <a href="references.html">4. References, AI Use &amp; Contributions</a>
+    </nav>
+  </header>
+
+  <main>
+    <h1>Municipal Surveillance Policy &amp; Architecture Simulator</h1>
+    <p>Configure the <strong>7 decision variables</strong> below. The 5-layer model recalculates all <strong>7 consequence indicators</strong>, 1,000-run Monte Carlo uncertainty bands (10th–90th percentile), stakeholder net impacts, and Pareto optimality in real time.</p>
+
+    <!-- Presets & Ethical Framework Toggle -->
+    <div class="card" style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:0.75rem;">
+      <div style="display:flex; flex-wrap:wrap; gap:0.45rem; align-items:center;">
+        <strong>Presets:</strong>
+        <button class="btn btn-secondary" onclick="applyPreset('b9')">Charter Worked Example (B9)</button>
+        <button class="btn btn-secondary" onclick="applyPreset('rights')">Rights-Respecting Pilot</button>
+        <button class="btn btn-secondary" onclick="applyPreset('dragnet')">Unchecked Citywide Dragnet</button>
+      </div>
+      <div style="display:flex; flex-wrap:wrap; gap:0.45rem; align-items:center;">
+        <strong>Layer 4 Equity Rule:</strong>
+        <button id="btn-rawls" class="btn btn-secondary active-toggle" onclick="setMaximin(0.7)">Rawlsian Maximin (0.7)</button>
+        <button id="btn-util" class="btn btn-secondary" onclick="setMaximin(0.0)">Utilitarian Average (0.0)</button>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <!-- Left: 7 Decision Variables (Part B2) -->
+      <div class="card">
+        <h2>1. Governance &amp; System Decisions (7 Variables)</h2>
+
+        <div class="control-group">
+          <label for="coverage">1. Coverage Scope <span class="var-code">c &isin; {0,1,2}</span></label>
+          <select id="coverage">
+            <option value="0">Level 0 · Targeted hotspots</option>
+            <option value="1" selected>Level 1 · District-wide</option>
+            <option value="2">Level 2 · Citywide</option>
+          </select>
+        </div>
+
+        <div class="control-group">
+          <label for="analytics">2. AI Analytical Capability <span class="var-code">a &isin; {0,1,2}</span></label>
+          <select id="analytics">
+            <option value="0">Level 0 · Basic CCTV (no biometric extraction)</option>
+            <option value="1" selected>Level 1 · AI behavior analytics</option>
+            <option value="2">Level 2 · Facial recognition (biometric matching)</option>
+          </select>
+        </div>
+
+        <div class="control-group">
+          <label for="retention">3. Footage Retention Period <span class="var-code">r &isin; {0,1,2}</span></label>
+          <select id="retention">
+            <option value="0">Level 0 · 7 days (short minimization)</option>
+            <option value="1" selected>Level 1 · 30 days</option>
+            <option value="2">Level 2 · 180 days (long archive)</option>
+          </select>
+        </div>
+
+        <div class="control-group">
+          <label for="oversight">4. Institutional Oversight <span class="var-code">o &isin; {0,1,2}</span></label>
+          <select id="oversight">
+            <option value="0">Level 0 · None</option>
+            <option value="1" selected>Level 1 · Internal review &amp; access logs</option>
+            <option value="2">Level 2 · Independent audit with judicial warrant</option>
+          </select>
+        </div>
+
+        <div class="control-group">
+          <label for="transparency">5. Public Transparency <span class="var-code">t &isin; {0,1,2}</span></label>
+          <select id="transparency">
+            <option value="0">Level 0 · Secret / covert deployment</option>
+            <option value="1" selected>Level 1 · Published policy &amp; signage</option>
+            <option value="2">Level 2 · Public dashboard + impact assessment (PIA)</option>
+          </select>
+        </div>
+
+        <div class="control-group">
+          <label for="hosting">6. Data Hosting &amp; Sovereignty <span class="var-code">h &isin; {0,1}</span></label>
+          <select id="hosting">
+            <option value="0" selected>Level 0 · Local government servers</option>
+            <option value="1">Level 1 · Foreign vendor cloud</option>
+          </select>
+        </div>
+
+        <div class="control-group">
+          <label for="energy">7. Power &amp; Compute Energy <span class="var-code">e &isin; {0,1}</span></label>
+          <select id="energy">
+            <option value="0" selected>Level 0 · Standard grid</option>
+            <option value="1">Level 1 · Efficient / renewable-backed</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Right: 7 Consequence Indicators + Monte Carlo Uncertainty Bands -->
+      <div class="card">
+        <h2>2. Consequence Indicators &amp; Uncertainty (0–100)</h2>
+        <p style="font-size:0.84rem; color:var(--muted);">
+          Baseline = <strong>50</strong>. Brackets show <strong>10th–90th percentile</strong> bands across 1,000 Monte Carlo runs weighted by rule Evidence Grades (A: &plusmn;20%, B: &plusmn;35%, C: &plusmn;60%).
+        </p>
+        <div id="indicators-container"></div>
+        <div id="uncertainty-callout" style="font-size:0.85rem; padding:0.6rem 0.75rem; background:#0b1120; border-radius:6px; border:1px solid var(--border); margin-top:0.5rem;"></div>
+      </div>
+    </div>
+
+    <!-- Layer 4 Distributional Equity: Group Net Benefits -->
+    <div class="card">
+      <h2>3. Who Gains &amp; Who Loses — Layer 4 Distributional Equity</h2>
+      <p style="font-size:0.88rem; color:var(--muted);">
+        Net impact per group: <code>net_g = access_g &times; (S/100) &minus; exposure_g &times; (1 &minus; P/100) &times; (1 + bias_g)</code>. Positive values indicate net safety benefit; negative values indicate net surveillance burden.
+      </p>
+      <div class="grid-3" id="groups-container"></div>
+    </div>
+
+    <!-- Layer 2/3/5 Trade-off Summary & Rule Log -->
+    <div class="grid-2-equal">
+      <div class="card">
+        <h2>4. Plain-Language Trade-Off Analysis</h2>
+        <div id="pareto-badge-box" style="margin-bottom:0.75rem;"></div>
+        <p id="tradeoff-summary"></p>
+        <a href="model.html" class="btn btn-secondary">Inspect Full Rule Register &amp; Sources &rarr;</a>
+      </div>
+
+      <div class="card">
+        <h2>5. Active Rule Log (Layer 1 &amp; Layer 2 Fired Rules)</h2>
+        <div class="log-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>Rule / Trigger</th>
+                <th>Ind.</th>
+                <th>Pts (z)</th>
+                <th>Evidence Basis</th>
+              </tr>
+            </thead>
+            <tbody id="rule-log-body"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- Layer 5: Sensitivity Tornado & 972-Configuration Pareto Frontier -->
+    <div class="grid-2-equal">
+      <div class="card">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem; margin-bottom:0.5rem;">
+          <h2 style="margin:0;">6. Sensitivity Analysis (Tornado)</h2>
+          <select id="sensitivity-target" style="padding:0.35rem; background:#0b1120; color:var(--text); border:1px solid var(--border); border-radius:5px;">
+            <option value="P">Target: Privacy &amp; Rights (P)</option>
+            <option value="G">Target: Governance (G)</option>
+            <option value="E">Target: Equity (E)</option>
+            <option value="S">Target: Public Safety (S)</option>
+            <option value="C">Target: Cybersecurity (C)</option>
+            <option value="U">Target: Sustainability (U)</option>
+            <option value="T">Target: Public Trust (T)</option>
+          </select>
+        </div>
+        <p style="font-size:0.84rem; color:var(--muted);">One-at-a-time swing range when varying each decision across all its levels while holding other choices fixed.</p>
+        <canvas id="tornadoChart" height="210"></canvas>
+      </div>
+
+      <div class="card">
+        <h2>7. Pareto Trade-Off Frontier (All 972 Configurations)</h2>
+        <p style="font-size:0.84rem; color:var(--muted);">
+          Enumerates all $3^5 \times 2^2 = 972$ configurations across <strong>(S, P, E, G)</strong>. Gold points are Pareto-optimal (non-dominated); blue is your active setup.
+        </p>
+        <canvas id="paretoChart" height="210"></canvas>
+      </div>
+    </div>
+  </main>
+
+  <footer>IS 201 Final Group Project · 5-Layer Deterministic Ethics Simulator · Hypothetical weights illustrate comparative ethical trade-offs, not real-world forecasts.</footer>
+  <script src="simulator.js"></script>
+</body>
+</html>

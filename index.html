@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Smart City Surveillance Ethics Simulator | IS 201</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <div class="brand">IS 201 · Smart City Surveillance Ethics Simulator</div>
+    <nav>
+      <a href="index.html" class="active">1. Home</a>
+      <a href="simulator.html">2. Simulator</a>
+      <a href="model.html">3. How the Model Works</a>
+      <a href="references.html">4. References, AI Use &amp; Contributions</a>
+    </nav>
+  </header>
+
+  <main>
+    <div class="card">
+      <span class="badge">Scenario 05 · Municipal AI &amp; Public Safety</span>
+      <h1 style="margin-top:0.5rem;">How Can Technological Decisions Be Modeled to Demonstrate Their Consequences for Equity, Governance, and Sustainability?</h1>
+      <p>
+        Municipalities are rapidly upgrading public CCTV networks into AI-driven smart city surveillance systems—adding behavioral anomaly detection, biometric facial recognition, multi-month cloud archives, and third-party vendor hosting. While intended to deter crime and accelerate emergency response, these architectural choices redistribute surveillance burdens across communities and strain privacy, due process, cybersecurity, and urban energy budgets.
+      </p>
+      <p>
+        Rather than offering pre-written branching stories or AI-generated opinions, this simulator implements a <strong>5-layer deterministic ethical model</strong> across <strong>7 governance and engineering decisions</strong> and <strong>7 consequence indicators</strong>—exposing rule traces, distributional group impacts, uncertainty intervals, and the 972-configuration Pareto trade-off frontier.
+      </p>
+      <a href="simulator.html" class="btn">Launch Interactive Simulator &rarr;</a>
+      <a href="model.html" class="btn btn-secondary" style="margin-left:0.5rem;">Inspect 5-Layer Model &amp; Rule Register</a>
+    </div>
+
+    <div class="grid-3">
+      <div class="card">
+        <h3>Modeled Stakeholder Groups (Layer 4)</h3>
+        <ul>
+          <li><strong>General Residents (R):</strong> Experience baseline public-space monitoring and benefit from standard emergency response coverage.</li>
+          <li><strong>Marginalized Communities (M):</strong> Face higher baseline camera density, lower service access parity, and elevated demographic false-positive risk.</li>
+          <li><strong>Activists &amp; Journalists (A):</strong> Vulnerable to protest-level behavioral/biometric tracking and chilling effects on free assembly.</li>
+          <li><strong>Municipal Regulators &amp; Environment:</strong> Manage data-sovereignty, breach exposure, and continuous compute/storage energy footprints.</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3>Ethical Frameworks &amp; Legal Grounding</h3>
+        <ul>
+          <li><strong>Rawlsian Difference Principle vs. Utilitarianism:</strong> Layer 4 weights the worst-off stakeholder group (70% maximin) by default, with a live toggle to compare against average-utility scoring.</li>
+          <li><strong>Philippine &amp; Global Privacy Law:</strong> Grounded in <strong>RA 10173 (Data Privacy Act)</strong>, <strong>NPC Circular No. 2024-02</strong>, <strong>NPC Advisory No. 2024-04</strong>, the <strong>Writ of Habeas Data</strong>, and the <strong>EU AI Act</strong>.</li>
+          <li><strong>Professional Engineering Duty:</strong> Applies the <strong>ACM Code of Ethics (2018)</strong> on avoiding harm, respecting privacy, and auditing algorithmic disparities.</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3>5-Layer Architecture Overview</h3>
+        <ul>
+          <li><strong>Layer 1 (Main Effects):</strong> Additive points across 7 system decisions.</li>
+          <li><strong>Layer 2 (Interactions):</strong> 6 cross-variable conditional &amp; multiplicative rules.</li>
+          <li><strong>Layer 3 (Bounding):</strong> Logistic curve $100/(1+e^{-z/20})$ preventing artificial clipping.</li>
+          <li><strong>Layer 4 (Distributional Equity):</strong> Group-specific exposure, bias mitigation, and net benefit.</li>
+          <li><strong>Layer 5 (Trust &amp; Uncertainty):</strong> Derived Public Trust, 1,000-run Monte Carlo bands, and 972-state Pareto frontier.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Group Presentation &amp; Simulator Walkthrough (10–12 Minutes)</h2>
+      <p>Replace <code>YOUR_YOUTUBE_VIDEO_ID</code> in <code>index.html</code> with your uploaded YouTube presentation video ID before final submission.</p>
+      <div class="video-wrap">
+        <iframe
+          src="https://www.youtube.com/embed/YOUR_YOUTUBE_VIDEO_ID"
+          title="IS 201 Smart City Surveillance Ethics Simulator Video Presentation"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+          allowfullscreen>
+        </iframe>
+      </div>
+    </div>
+  </main>
+
+  <footer>IS 201 Final Group Project · Smart City Surveillance Ethics Simulator · Illustrative model grounded in legal &amp; empirical literature; does not predict real-world crime rates.</footer>
+</body>
+</html>
